@@ -12,8 +12,6 @@
 
 TurtleBot3 Burger에 직접 제작한 AED 트레일러를 결합하고, ROS 2 · Nav2 · Arduino 센서 · ESP32 콜버튼 · Qt 관제 대시보드 · PostgreSQL을 연동한 지하철 역사용 응급 보조 로봇 프로젝트입니다. 목격자가 SOS 버튼을 누르면 로봇이 AED를 싣고 호출 구역까지 주행하고, AED가 반출되면 스스로 홈으로 돌아가 ArUco 마커로 정밀 주차합니다.
 
-관리자는 Qt 대시보드에서 로봇 위치 · 배터리 · 미션 · 센서 상태를 실시간으로 확인하고, 호출부터 복귀까지의 전 과정을 `mission_id` 단위로 조회할 수 있습니다.
-
 <table>
 <thead>
 <tr><th align="center">로봇 v1 주행</th><th align="center">로봇 v2 주행</th><th align="center">관제 대시보드</th></tr>
