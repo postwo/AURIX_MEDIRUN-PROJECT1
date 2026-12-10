@@ -107,7 +107,7 @@ TurtleBot3 Burger에 직접 제작한 AED 트레일러를 결합하고, ROS 2 ·
 1. 목격자 한 명은 119에 신고하고, 다른 한 명은 가장 가까운 **SOS 버튼**을 누른다.
 2. ESP32가 `BTN_01`을 MQTT로 보내고, `emergency_dispatcher`가 **출동 조건을 확인**한다.
 3. 로봇이 **경광 LED와 "비켜주세요" 안내**를 내며 호출 구역으로 주행한다.
-4. 도착하면 **AED 도착과 119 신고 안내**를 출력한다.
+4. 도착하면 **"AED가 도착했습니다" 안내**를 출력한다.
 
 ### Scenario 2. AED 반출과 자동 복귀
 
@@ -371,7 +371,7 @@ TurtleBot3 Burger에 직접 제작한 AED 트레일러를 결합하고, ROS 2 ·
 <tbody><tr><td align="left">반출 오감지</td><td align="left">자석 이탈이 0.5초 유지될 때만 반출 확정</td><td align="left">주행 진동 · 순간 흔들림에 의한 오판 방지</td></tr></tbody>
 <tbody><tr><td align="left">라이다가 못 보는 낮은 장애물</td><td align="left">전방 하단 초음파 임계 거리에서 정지 · 재계획</td><td align="left">LiDAR 사각의 15cm 이내 장애물 대응</td></tr></tbody>
 <tbody><tr><td align="left">도착 후 Wi-Fi 단절</td><td align="left">도착 이후 단계를 Pi 로컬(<code>arrival_return_manager</code>)에서 처리, 로컬 기록 후 재전송</td><td align="left">네트워크가 끊겨도 복귀 · 도킹이 멈추지 않음</td></tr></tbody>
-<tbody><tr><td align="left">복귀 위치 오차</td><td align="left">ArUco 마커 정렬 · 접근, 미검출 시 0.2m 후퇴 재시도 ×3</td><td align="left">다음 호출을 위해 같은 자리에 정밀 주차</td></tr></tbody>
+<tbody><tr><td align="left">복귀 위치 오차</td><td align="left">ArUco 마커 정렬 · 접근, 마커를 놓치면 멈추고 다시 탐색 (최대 3회)</td><td align="left">다음 호출을 위해 같은 자리에 정밀 주차</td></tr></tbody>
 <tbody><tr><td align="left">같은 버튼 연타 · 출동 불가 상태</td><td align="left"><code>emergency_dispatcher</code>의 호출 쿨다운(2초) · AED 적재 · 배터리 30% 검사</td><td align="left">출동하면 안 되는 호출을 대시보드에 올리기 전에 거름</td></tr></tbody>
 <tbody><tr><td align="left">주행 중 새 호출</td><td align="left">Qt <code>MissionController</code> 대기열, 현재 미션 완료 후 다음 호출 출동</td><td align="left">동시 호출에도 미션 순서 유지</td></tr></tbody>
 <tbody><tr><td align="left">카메라 영상 전송 부하</td><td align="left">CycloneDDS UDP 프로파일 적용</td><td align="left">관제 카메라 끊김 완화</td></tr></tbody>
